@@ -1,0 +1,11 @@
+REPORTE DE PRUEBAS - Mini Tragamonedas
+=======================================
+
+Fecha: [25/08/2025]
+Probado por: [Edwin Sepulveda]
+
+PROBLEMAS ENCONTRADOS:
+1. [Problema 1]: El juego no tiene un botón para duplicar la apuesta (apostar 100 en lugar de 50 y ganar el doble)
+2. [Problema 2]: El juego no tiene instrucciones de que hace o como funciona
+
+ESTADO: ¿Listo para producción? SÍ

@@ -1,0 +1,5 @@
+ENTORNO=testing
+DEBUG=true
+BASE_URL=test.miparque.com
+SIMULADOR_USUARIOS=100
+PRUEBAS_AUTOMATICAS=activas

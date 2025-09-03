@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--moviles-->
+    <title>Koralino Casino 🎰 - EN DESARROLLO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="banner-desarrollo">⚠ MODO DESARROLLO ⚠</div>
+
+    <h1>🎰 Mini Tragamonedas - Koralino</h1>
+
+    <div class="scoreboard">
+        <p>Puntos: <span id="puntos">1000</span></p>
+    </div>
+
+    <div class="slots">
+        <div class="slot" id="slot1">🍒</div>
+        <div class="slot" id="slot2">💎</div>
+        <div class="slot" id="slot3">7️⃣</div>
+    </div>
+
+    <div class="controls">
+        <button id="iniciar">Iniciar Juego</button>
+        <button id="jugar" disabled>🎲 Jugar</button>
+        <button id="reiniciar" disabled>🔄 Reiniciar</button>
+    </div>
+
+    <div class="message" id="mensaje">¡Bienvenido al casino Koralino! 🐾</div>
+
+    <script>
+        let puntos = 1000;
+        const costoJugada = 50;
+        const premioJackpot = 500;
+        const premioDoble = 100;
+
+        const puntosSpan = document.getElementById("puntos");
+        const mensajeDiv = document.getElementById("mensaje");
+        const slot1 = document.getElementById("slot1");
+        const slot2 = document.getElementById("slot2");
+        const slot3 = document.getElementById("slot3");
+
+        const btnIniciar = document.getElementById("iniciar");
+        const btnJugar = document.getElementById("jugar");
+        const btnReiniciar = document.getElementById("reiniciar");
+
+        const simbolos = ["🍒", "🍋", "🍀", "💎", "⭐", "🔔", "7️⃣"];
+
+        btnIniciar.addEventListener("click", () => {
+            puntos = 1000;
+            puntosSpan.textContent = puntos;
+            mensajeDiv.textContent = "¡Juego iniciado! Dale a Jugar 🎰";
+            btnJugar.disabled = false;
+            btnReiniciar.disabled = false;
+        });
+
+        btnJugar.addEventListener("click", () => {
+            if (puntos < costoJugada) {
+                mensajeDiv.textContent = "😢 No tienes suficientes puntos. Reinicia.";
+                btnJugar.disabled = true;
+                return;
+            }
+
+            puntos -= costoJugada;
+
+            let s1 = simbolos[Math.floor(Math.random() * simbolos.length)];
+            let s2 = simbolos[Math.floor(Math.random() * simbolos.length)];
+            let s3 = simbolos[Math.floor(Math.random() * simbolos.length)];
+
+            slot1.textContent = s1;
+            slot2.textContent = s2;
+            slot3.textContent = s3;
+
+            
+            if (s1 === s2 && s2 === s3) {
+                puntos += premioJackpot;
+                mensajeDiv.textContent = "🎉 JACKPOT!!! +500 puntos 🎉";
+            } else if (s1 === s2 || s2 === s3 || s1 === s3) {
+                puntos += premioDoble;
+                mensajeDiv.textContent = "✨ Doble coincidencia! +100 puntos ✨";
+            } else {
+                mensajeDiv.textContent = "🙃 Mala suerte... intenta de nuevo.";
+            }
+
+            puntosSpan.textContent = puntos;
+        });
+
+        btnReiniciar.addEventListener("click", () => {
+            puntos = 1000;
+            puntosSpan.textContent = puntos;
+            mensajeDiv.textContent = "🔄 Juego reiniciado. ¡Buena suerte!";
+            btnJugar.disabled = false;
+        });
+    </script>
+</body>
+
+</html>
