@@ -6,6 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--moviles-->
     <title>Koralino Casino 🎰 - EN DESARROLLO</title>
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Recuadro de instrucciones */
+        .instrucciones {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            width: 280px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #ffa07a;
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 14px;
+            color: #333;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .instrucciones h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #e67300;
+            text-align: center;
+        }
+
+        .instrucciones ul {
+            margin: 5px 0 0 15px;
+            padding: 0;
+        }
+    </style>
 </head>
 
 <body>
@@ -30,6 +58,18 @@
     </div>
 
     <div class="message" id="mensaje">¡Bienvenido al casino Koralino! 🐾</div>
+
+    <!-- 🔹 Recuadro de instrucciones -->
+    <div class="instrucciones">
+        <h3>📌 Instrucciones</h3>
+        <ul>
+            <li>Empiezas con 1000 puntos.</li>
+            <li>Cada jugada cuesta 50 puntos.</li>
+            <li>3 iguales → 🎉 JACKPOT +500 pts.</li>
+            <li>2 iguales → ✨ Doble +100 pts.</li>
+            <li>Si pierdes todo → Reinicia 🔄</li>
+        </ul>
+    </div>
 
     <script>
         let puntos = 1000;
@@ -74,7 +114,6 @@
             slot2.textContent = s2;
             slot3.textContent = s3;
 
-            
             if (s1 === s2 && s2 === s3) {
                 puntos += premioJackpot;
                 mensajeDiv.textContent = "🎉 JACKPOT!!! +500 puntos 🎉";

@@ -7,5 +7,12 @@ Probado por: [Edwin Sepulveda]
 PROBLEMAS ENCONTRADOS:
 1. [Problema 1]: El juego no tiene un botón para duplicar la apuesta (apostar 100 en lugar de 50 y ganar el doble)
 2. [Problema 2]: El juego no tiene instrucciones de que hace o como funciona
-
+2. [Problema 2]: Se valida juego para ejecutar servidor con npm run start
 ESTADO: ¿Listo para producción? SÍ
+
+
+
+
+git add .
+git commit -m "Descripción del cambio"
+git push
