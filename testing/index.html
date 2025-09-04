@@ -14,33 +14,30 @@
     <h1>🎰 Mini Tragamonedas - Koralino</h1>
 
     <div class="scoreboard">
-        <p>Puntos: <span id="puntos">1000</span></p>
+        <p>P: <span id="puntos">1000</span></p>
     </div>
 
-    
     <div class="slots">
         <div class="slot" id="slot1">🍒</div>
         <div class="slot" id="slot2">💎</div>
         <div class="slot" id="slot3">7️⃣</div>
     </div>
 
-    
     <div class="controls">
         <button id="iniciar">Iniciar Juego</button>
         <button id="jugar" disabled>🎲 Jugar</button>
         <button id="reiniciar" disabled>🔄 Reiniciar</button>
     </div>
 
-    
     <div class="message" id="mensaje">¡Bienvenido al casino Koralino! 🐾</div>
 
-    
     <script>
         let puntos = 1000;
         const costoJugada = 50;
         const premioJackpot = 500;
         const premioDoble = 100;
 
+        // 👇 Corrección aquí: id="puntos" en minúscula
         const puntosSpan = document.getElementById("puntos");
         const mensajeDiv = document.getElementById("mensaje");
         const slot1 = document.getElementById("slot1");
@@ -70,7 +67,6 @@
 
             puntos -= costoJugada;
 
-            
             let s1 = simbolos[Math.floor(Math.random() * simbolos.length)];
             let s2 = simbolos[Math.floor(Math.random() * simbolos.length)];
             let s3 = simbolos[Math.floor(Math.random() * simbolos.length)];
@@ -79,7 +75,6 @@
             slot2.textContent = s2;
             slot3.textContent = s3;
 
-            
             if (s1 === s2 && s2 === s3) {
                 puntos += premioJackpot;
                 mensajeDiv.textContent = "🎉 JACKPOT!!! +500 puntos 🎉";
